@@ -513,7 +513,7 @@ This project is licensed under the MIT License (ELv2) — see the [LICENSE](LICE
 
 - **Documentation**: [https://docs.licensechain.app/en/sdk](https://docs.licensechain.app/en/sdk)
 - **Issues**: [GitHub Issues](https://github.com/LicenseChain/LicenseChain-CSharp-SDK/issues)
-- **Discord**: [LicenseChain Discord](https://discord.gg/licensechain)
+- **Discord**: [LicenseChain Discord](https://discord.licensechain.app)
 - **Email**: support@licensechain.app
 
 ## 🔗 Related Projects
