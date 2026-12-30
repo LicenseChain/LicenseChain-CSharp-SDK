@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![C#](https://img.shields.io/badge/C%23-8.0+-blue.svg)](https://docs.microsoft.com/en-us/dotnet/csharp/)
-[![.NET](https://img.shields.io/badge/.NET-10.0-green.svg)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-green.svg)](https://dotnet.microsoft.com/)
 [![NuGet](https://img.shields.io/nuget/v/LicenseChain.CSharp.SDK)](https://www.nuget.org/packages/LicenseChain.CSharp.SDK)
 [![Downloads](https://img.shields.io/nuget/dt/LicenseChain.CSharp.SDK)](https://www.nuget.org/packages/LicenseChain.CSharp.SDK)
 [![CI](https://github.com/LicenseChain/LicenseChain-CSharp-SDK/actions/workflows/ci.yml/badge.svg)](https://github.com/LicenseChain/LicenseChain-CSharp-SDK/actions/workflows/ci.yml)
@@ -168,6 +168,22 @@ catch (LicenseChainException ex)
 {
     Console.WriteLine($"Hardware ID validation failed: {ex.Message}");
 }
+```
+
+### Device Activation
+
+Products set to explicit activation require the device to activate before verification succeeds. Store the returned `activationToken`; deactivation needs it. `ActivateLicenseAsync(licenseId)` still updates license status and is separate from device activation.
+
+```csharp
+// Activate this device (hardware ID defaults to this machine when omitted)
+var activation = await client.ActivateDeviceAsync("LICENSE-KEY-HERE", null, "Office laptop");
+Console.WriteLine($"Activation token: {activation["activationToken"]}");
+
+// Verify as usual once the device is activated
+var verified = await client.VerifyLicenseWithDetailsAsync("LICENSE-KEY-HERE");
+
+// Release the device, for example before moving to a new machine
+await client.DeactivateDeviceAsync("LICENSE-KEY-HERE", activation["activationToken"]!.ToString());
 ```
 
 ### Webhook Integration
@@ -501,7 +517,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 ### Development Setup
 
 1. Clone the repository
-2. Install .NET 10.0 or later
+2. Install .NET 8.0 or later
 3. Build: `dotnet build`
 4. Test: `dotnet test`
 

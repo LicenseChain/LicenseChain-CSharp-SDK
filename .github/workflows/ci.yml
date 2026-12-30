@@ -23,15 +23,25 @@ jobs:
       uses: actions/setup-dotnet@v6
       with:
         dotnet-version: ${{ matrix.dotnet-version }}
+
+    - name: Pin the requested SDK
+      run: |
+        version=$(dotnet --list-sdks | awk -v prefix="${{ matrix.dotnet-version }}." 'index($1, prefix) == 1 { print $1 }' | sort -V | tail -n 1)
+        test -n "$version"
+        printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' "$version" > global.json
+        dotnet --version
     
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore -p:TargetFrameworks=net${{ matrix.dotnet-version }}
     
     - name: Build
-      run: dotnet build --no-restore
+      run: dotnet build --no-restore -f net${{ matrix.dotnet-version }} -p:TargetFrameworks=net${{ matrix.dotnet-version }}
+
+    - name: Run activation helper check
+      run: dotnet run --project tests/ActivationHelpers/ActivationHelpers.csproj --framework net${{ matrix.dotnet-version }} -p:TargetFrameworks=net${{ matrix.dotnet-version }}
     
     - name: Run tests
-      run: dotnet test --no-build --verbosity normal || true
+      run: dotnet test --no-build --verbosity normal -f net${{ matrix.dotnet-version }} -p:TargetFrameworks=net${{ matrix.dotnet-version }} || true
       continue-on-error: true
 
   publish:

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -13,7 +13,6 @@
     <Product>LicenseChain C# SDK</Product>
     <Description>Official LicenseChain C# SDK for license management and validation</Description>
     <Copyright>Copyright © LicenseChain LLC 2024</Copyright>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageProjectUrl>https://licensechain.app</PackageProjectUrl>
 
     <RepositoryUrl>https://github.com/LicenseChain/LicenseChain-CSharp-SDK</RepositoryUrl>
