@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![C#](https://img.shields.io/badge/C%23-8.0+-blue.svg)](https://docs.microsoft.com/en-us/dotnet/csharp/)
-[![.NET](https://img.shields.io/badge/.NET-10.0-green.svg)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-green.svg)](https://dotnet.microsoft.com/)
 [![NuGet](https://img.shields.io/nuget/v/LicenseChain.CSharp.SDK)](https://www.nuget.org/packages/LicenseChain.CSharp.SDK)
 [![Downloads](https://img.shields.io/nuget/dt/LicenseChain.CSharp.SDK)](https://www.nuget.org/packages/LicenseChain.CSharp.SDK)
 [![CI](https://github.com/LicenseChain/LicenseChain-CSharp-SDK/actions/workflows/ci.yml/badge.svg)](https://github.com/LicenseChain/LicenseChain-CSharp-SDK/actions/workflows/ci.yml)
@@ -517,7 +517,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 ### Development Setup
 
 1. Clone the repository
-2. Install .NET 10.0 or later
+2. Install .NET 8.0 or later
 3. Build: `dotnet build`
 4. Test: `dotnet test`
 
