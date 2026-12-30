@@ -309,6 +309,42 @@ namespace LicenseChain
         }
 
         /// <summary>
+        /// Bind this device with POST /licenses/activate. This does not change license status;
+        /// ActivateLicenseAsync(licenseId) remains the status update.
+        /// Retrying the same key and device returns the same activationToken.
+        /// </summary>
+        public async Task<JObject> ActivateDeviceAsync(string licenseKey, string? hwuid = null, string? label = null)
+        {
+            if (string.IsNullOrWhiteSpace(licenseKey))
+                throw new ArgumentException("license_key cannot be empty", nameof(licenseKey));
+            var request = new Dictionary<string, string>
+            {
+                ["key"] = licenseKey,
+                ["hwuid"] = string.IsNullOrWhiteSpace(hwuid) ? GenerateDefaultHwuid() : hwuid.Trim()
+            };
+            if (!string.IsNullOrWhiteSpace(label)) request["label"] = label.Trim();
+            return await PostAsync<JObject>("/licenses/activate", request);
+        }
+
+        /// <summary>
+        /// Release a device activated by ActivateDeviceAsync(), using its activationToken.
+        /// </summary>
+        public async Task<JObject> DeactivateDeviceAsync(string licenseKey, string activationToken, string? hwuid = null)
+        {
+            if (string.IsNullOrWhiteSpace(licenseKey))
+                throw new ArgumentException("license_key cannot be empty", nameof(licenseKey));
+            if (string.IsNullOrWhiteSpace(activationToken))
+                throw new ArgumentException("activation_token cannot be empty", nameof(activationToken));
+            var request = new Dictionary<string, string>
+            {
+                ["key"] = licenseKey,
+                ["activationToken"] = activationToken
+            };
+            if (!string.IsNullOrWhiteSpace(hwuid)) request["hwuid"] = hwuid.Trim();
+            return await PostAsync<JObject>("/licenses/deactivate", request);
+        }
+
+        /// <summary>
         /// Activate a license
         /// </summary>
         public async Task ActivateLicenseAsync(string licenseId)

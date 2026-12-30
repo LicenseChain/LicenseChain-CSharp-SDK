@@ -170,6 +170,22 @@ catch (LicenseChainException ex)
 }
 ```
 
+### Device Activation
+
+Products set to explicit activation require the device to activate before verification succeeds. Store the returned `activationToken`; deactivation needs it. `ActivateLicenseAsync(licenseId)` still updates license status and is separate from device activation.
+
+```csharp
+// Activate this device (hardware ID defaults to this machine when omitted)
+var activation = await client.ActivateDeviceAsync("LICENSE-KEY-HERE", null, "Office laptop");
+Console.WriteLine($"Activation token: {activation["activationToken"]}");
+
+// Verify as usual once the device is activated
+var verified = await client.VerifyLicenseWithDetailsAsync("LICENSE-KEY-HERE");
+
+// Release the device, for example before moving to a new machine
+await client.DeactivateDeviceAsync("LICENSE-KEY-HERE", activation["activationToken"]!.ToString());
+```
+
 ### Webhook Integration
 
 ```csharp
