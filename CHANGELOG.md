@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-30
+
+- Added `ActivateDeviceAsync` and `DeactivateDeviceAsync` helpers for `POST /v1/licenses/activate` and `POST /v1/licenses/deactivate`.
+
 ## [1.0.3] - 2026-10-20
 
 - Fixed webhook signature verification to use constant-time comparison.
